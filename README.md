@@ -2,6 +2,18 @@
 
 该项目使用 GitHub Actions 每周一北京时间 09:00 执行，通过 GitHub Search API 查找最近 7 天创建、Star 数超过 50 的项目，按 Star 数排序后通过 SMTP 发送邮件。
 
+邮件正文是 HTML 表格，包含项目、中文简介、Star / Fork、语言；中文简介通过 MiniMax-M3 在 GitHub Actions 中按需生成并缓存。
+
+## MiniMax 摘要配置
+
+在 `Settings → Secrets and variables → Actions` 中额外添加：
+
+| Secret | 示例 |
+| --- | --- |
+| `OPENAI_API_KEY` | MiniMax 控制台颁发的 API Key |
+
+`OPENAI_BASE_URL`、`OPENAI_MODEL`、`OPENAI_MAX_TOKENS` 已在 `weekly.yml` 中提供默认值；如需切换为其他兼容 OpenAI 的服务，可在 workflow 中修改。
+
 ## 配置 GitHub Secrets
 
 在仓库的 `Settings → Secrets and variables → Actions` 中添加：

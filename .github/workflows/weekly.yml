@@ -12,6 +12,10 @@ permissions:
 jobs:
   send-email:
     runs-on: ubuntu-latest
+    env:
+      OPENAI_BASE_URL: https://api.minimaxi.com
+      OPENAI_MODEL: MiniMax-M3
+      OPENAI_MAX_TOKENS: "2000"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,6 +32,7 @@ jobs:
       - name: Send weekly email
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
